@@ -1,0 +1,74 @@
+---
+const services = [
+  {
+    icon: '⚙️',
+    title: 'Sistemas de gestión a medida',
+    description:
+      'Reemplazamos hojas de cálculo, WhatsApp y procesos manuales por plataformas que automatizan el trabajo repetitivo y dan visibilidad total al negocio.',
+    tags: ['Dashboard', 'Automatización', 'Reportes'],
+  },
+  {
+    icon: '🏥',
+    title: 'Portales para profesionales de la salud',
+    description:
+      'Agendamiento, fichas clínicas, consentimientos digitales y comunicación con pacientes. Cumplimiento normativo integrado desde el diseño.',
+    tags: ['Clínicas', 'Psicología', 'Odontología'],
+  },
+  {
+    icon: '🛒',
+    title: 'Puntos de venta y e-commerce B2B',
+    description:
+      'Sistemas POS táctiles, catálogos de pedidos mayoristas y trazabilidad de órdenes. Ideal para distribuidores, restaurantes y pymes de comercio.',
+    tags: ['POS', 'Pedidos B2B', 'Inventario'],
+  },
+  {
+    icon: '🌐',
+    title: 'Landing pages de alto impacto',
+    description:
+      'Sitios ultra-rápidos optimizados para SEO y conversión. Diseño premium que genera confianza y convierte visitantes en clientes calificados.',
+    tags: ['SEO', 'Conversión', 'Velocidad'],
+  },
+]
+---
+
+<section id="servicios" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <p class="text-[#0AABB4] text-sm font-semibold tracking-widest uppercase mb-3">Servicios</p>
+      <h2 class="text-3xl md:text-5xl font-bold" style="font-family: 'Cinzel', serif;">
+        Lo que
+        <span
+          style="background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+        >
+          construimos
+        </span>
+      </h2>
+      <p class="text-[#6B7280] mt-4 max-w-xl mx-auto">
+        Cada proyecto es único. Nos especializamos en verticales donde el software importa de verdad.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {services.map((s) => (
+        <div class="card-glow p-8 group">
+          <div class="text-3xl mb-4">{s.icon}</div>
+          <h3 class="text-lg font-semibold text-[#F9FAFB] mb-3 group-hover:text-[#C9A84C] transition-colors">
+            {s.title}
+          </h3>
+          <p class="text-[#6B7280] leading-relaxed mb-5">{s.description}</p>
+          <div class="flex flex-wrap gap-2">
+            {s.tags.map((tag) => (
+              <span class="text-xs px-3 py-1 rounded-full border border-[#1E2D45] text-[#9CA3AF]">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

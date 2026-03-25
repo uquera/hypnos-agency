@@ -1,0 +1,262 @@
+---
+import { projectsMeta } from '../data/projects-meta'
+import type { ProjectMeta } from '../data/projects-meta'
+
+// ---------- Types ----------
+interface GitHubRepo {
+  name: string
+  description: string | null
+  homepage: string | null
+  language: string | null
+  html_url: string
+}
+
+interface Project {
+  id: string
+  name: string
+  category: string
+  description: string
+  tags: string[]
+  status: string
+  color: string
+  url: string
+  image: string | undefined
+}
+
+// ---------- Fetch ----------
+const GITHUB_TOKEN = import.meta.env.GITHUB_TOKEN
+const headers: HeadersInit = {
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
+  ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
+}
+
+let githubRepos: GitHubRepo[] = []
+try {
+  const res = await fetch(
+    'https://api.github.com/users/uquera/repos?sort=pushed&per_page=4&type=public',
+    { headers }
+  )
+  if (res.ok) githubRepos = await res.json()
+} catch (_) {
+  // GitHub API unreachable — fall through to metadata-only fallback
+}
+
+// ---------- Merge ----------
+function mergeProject(repo: GitHubRepo): Project {
+  const meta: ProjectMeta = projectsMeta[repo.name] ?? {}
+  return {
+    id:          repo.name,
+    name:        meta.name        ?? repo.name,
+    category:    meta.category    ?? repo.language ?? 'Proyecto',
+    description: meta.description ?? repo.description ?? '',
+    tags:        meta.tags        ?? ([repo.language].filter(Boolean) as string[]),
+    status:      meta.status      ?? 'En desarrollo',
+    color:       meta.color       ?? '#C9A84C',
+    url:         meta.url         ?? repo.homepage ?? repo.html_url,
+    image:       meta.image,
+  }
+}
+
+// ---------- Fallback ----------
+// If the API call failed, render from metadata so the page still looks correct.
+const fallbackOrder = ['dona-any-pos', 'Agenda-Allamey', 'ContaEmprendedor', 'fabrica-lasanas']
+
+let projects: Project[]
+
+if (githubRepos.length > 0) {
+  projects = githubRepos.map(mergeProject)
+} else {
+  projects = fallbackOrder.map((repoName) => {
+    const meta: ProjectMeta = projectsMeta[repoName] ?? {}
+    return {
+      id:          repoName,
+      name:        meta.name        ?? repoName,
+      category:    meta.category    ?? 'Proyecto',
+      description: meta.description ?? '',
+      tags:        meta.tags        ?? [],
+      status:      meta.status      ?? 'En desarrollo',
+      color:       meta.color       ?? '#C9A84C',
+      url:         meta.url         ?? '#',
+      image:       meta.image,
+    }
+  })
+}
+
+// ---------- Modal data ----------
+// define:vars requires JSON-serialisable values (no undefined).
+const modalData = Object.fromEntries(
+  projects.map((p) => [
+    p.id,
+    { name: p.name, category: p.category, url: p.url, image: p.image ?? '' },
+  ])
+)
+---
+
+<section id="proyectos" class="py-24 px-6 bg-[#080D1A]">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16">
+      <p class="text-[#0AABB4] text-sm font-semibold tracking-widest uppercase mb-3">Portafolio</p>
+      <h2 class="text-3xl md:text-5xl font-bold" style="font-family: 'Cinzel', serif;">
+        Proyectos
+        <span style="background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+          en producción
+        </span>
+      </h2>
+      <p class="text-[#6B7280] mt-4 max-w-xl mx-auto">
+        Sistemas reales operando hoy. Haz clic en cada proyecto para verlo.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      {projects.map((p, i) => (
+        <button
+          class="card-glow p-8 flex flex-col md:flex-row gap-6 md:items-start text-left w-full group cursor-pointer"
+          onclick={`openModal('${p.id}')`}
+        >
+          <div
+            class="shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold border"
+            style={`color: ${p.color}; border-color: ${p.color}33;`}
+          >
+            {String(i + 1).padStart(2, '0')}
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <h3 class="text-xl font-semibold text-[#F9FAFB] group-hover:text-[#C9A84C] transition-colors">{p.name}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-medium" style={p.status === 'Deploy' ? 'background: #16a34a22; color: #22c55e;' : `background: ${p.color}15; color: ${p.color};`}>
+                {p.status}
+              </span>
+            </div>
+            <p class="text-sm text-[#9CA3AF] mb-3 font-medium">{p.category}</p>
+            <p class="text-[#6B7280] leading-relaxed mb-4">{p.description}</p>
+            <div class="flex flex-wrap gap-2">
+              {p.tags.map(tag => (
+                <span class="text-xs px-3 py-1 rounded-full border border-[#1E2D45] text-[#9CA3AF]">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div class="shrink-0 self-center text-[#1E2D45] group-hover:text-[#C9A84C] transition-colors text-2xl">↗</div>
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-8 text-center">
+      <p class="text-[#6B7280] text-sm">
+        <span class="text-[#C9A84C]">{projects.length} proyecto{projects.length !== 1 ? 's' : ''}</span> en producción activa ·
+        <span class="italic">¿El tuyo podría ser el siguiente?</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div
+  id="project-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4"
+  style="background: rgba(8,13,26,0.92); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease;"
+  onclick="closeModalOutside(event)"
+>
+  <div
+    id="modal-panel"
+    class="relative w-full max-w-3xl rounded-2xl overflow-hidden border border-[#1E2D45]"
+    style="background: #111827; transform: translateY(16px); transition: transform 0.2s ease;"
+  >
+    <!-- Close -->
+    <button
+      onclick="closeModal()"
+      class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#F9FAFB] hover:bg-[#1E2D45] transition-colors text-lg"
+    >✕</button>
+
+    <!-- Screenshot -->
+    <div class="relative w-full bg-[#080D1A] overflow-hidden" style="aspect-ratio: 16/9;">
+      <img
+        id="modal-img"
+        src=""
+        alt=""
+        class="w-full h-full object-cover object-top"
+        style="display:none;"
+      />
+      <div id="modal-ph" class="absolute inset-0 flex flex-col items-center justify-center gap-3" style="background: linear-gradient(135deg,#0D1521,#080D1A);">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" opacity="0.25">
+          <rect x="4" y="8" width="40" height="28" rx="3" stroke="#C9A84C" stroke-width="2"/>
+          <path d="M16 36 L24 44 L32 36" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="22" r="6" stroke="#C9A84C" stroke-width="2"/>
+        </svg>
+        <p id="modal-ph-name" class="text-[#6B7280] text-sm font-medium"></p>
+        <p class="text-[#1E2D45] text-xs">Captura próximamente</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+      <div>
+        <h3 id="modal-name" class="text-[#F9FAFB] font-semibold text-lg"></h3>
+        <p id="modal-category" class="text-[#6B7280] text-sm mt-0.5"></p>
+      </div>
+      <a
+        id="modal-url"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gold text-sm shrink-0"
+      >
+        Ver sitio en vivo →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ modalData }}>
+  function openModal(id) {
+    const p = modalData[id]
+    if (!p) return
+
+    document.getElementById('modal-name').textContent     = p.name
+    document.getElementById('modal-category').textContent = p.category
+    document.getElementById('modal-url').href             = p.url
+    document.getElementById('modal-ph-name').textContent  = p.name
+
+    const img = document.getElementById('modal-img')
+    const ph  = document.getElementById('modal-ph')
+
+    img.style.display = 'none'
+    ph.style.display  = 'flex'
+
+    img.onerror = () => {
+      img.style.display = 'none'
+      ph.style.display  = 'flex'
+    }
+    img.onload = () => {
+      img.style.display = 'block'
+      ph.style.display  = 'none'
+    }
+    img.src = p.image
+
+    const modal = document.getElementById('project-modal')
+    const panel = document.getElementById('modal-panel')
+    modal.style.opacity       = '1'
+    modal.style.pointerEvents = 'auto'
+    panel.style.transform     = 'translateY(0)'
+    document.body.style.overflow = 'hidden'
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('project-modal')
+    const panel = document.getElementById('modal-panel')
+    modal.style.opacity       = '0'
+    modal.style.pointerEvents = 'none'
+    panel.style.transform     = 'translateY(16px)'
+    document.body.style.overflow = ''
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('project-modal')) closeModal()
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() })
+
+  window.openModal = openModal
+  window.closeModal = closeModal
+  window.closeModalOutside = closeModalOutside
+</script>

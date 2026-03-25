@@ -1,0 +1,73 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'HYPNOS Agency — Digitalización para empresas que ya tienen éxito',
+  description = 'Transformamos procesos físicos en sistemas digitales que escalan. Apps web a medida para pymes y profesionales latinoamericanos que quieren crecer sin fricción.',
+} = Astro.props
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://hypnosapps.com" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hypnosapps.com" />
+    <meta property="og:site_name" content="HYPNOS Agency" />
+    <meta property="og:locale" content="es_LA" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "HYPNOS Agency",
+        "url": "https://hypnosapps.com",
+        "description": "Agencia de desarrollo de aplicaciones web para digitalización de procesos empresariales en Latinoamérica",
+        "areaServed": "Latinoamérica",
+        "serviceType": "Desarrollo de software a medida",
+        "sameAs": ["https://hypnosapps.com"],
+        "priceRange": "$$",
+        "knowsAbout": ["Next.js", "Prisma", "Tailwind CSS", "Aplicaciones web", "Sistemas POS", "Digitalización empresarial"]
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

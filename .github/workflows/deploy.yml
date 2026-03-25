@@ -1,0 +1,46 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Reconstruye diariamente a las 06:00 UTC (03:00 hora Chile)
+    # para capturar nuevos repos subidos durante el día anterior.
+    - cron: '0 6 * * *'
+  workflow_dispatch: # trigger manual desde la UI de GitHub
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+        env:
+          # GITHUB_TOKEN es inyectado automáticamente por GitHub Actions.
+          # Lo pasa al fetch de la GitHub API en Projects.astro para
+          # tener 5000 req/hora en vez de 60.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy to VPS via rsync
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          switches: -avzr --delete
+          path: dist/
+          remote_path: /var/www/hypnosapps/
+          remote_host: 31.97.86.247
+          remote_user: root
+          remote_key: ${{ secrets.VPS_SSH_KEY }}

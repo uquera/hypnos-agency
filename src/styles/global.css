@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-deep: #080D1A;
+  --color-navy-card: #111827;
+  --color-navy-border: #1E2D45;
+  --color-gold: #C9A84C;
+  --color-gold-soft: #E8C97A;
+  --color-teal: #0AABB4;
+  --color-white: #F9FAFB;
+  --color-muted: #6B7280;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #080D1A;
+  color: #F9FAFB;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #C9A84C, #E8C97A);
+  color: #080D1A;
+  font-weight: 700;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(201, 168, 76, 0.55);
+}
+
+.btn-outline {
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  color: #C9A84C;
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  border-color: #C9A84C;
+  background: rgba(201, 168, 76, 0.08);
+}
+
+.card-glow {
+  background: #111827;
+  border: 1px solid #1E2D45;
+  border-radius: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-glow:hover {
+  border-color: rgba(201, 168, 76, 0.35);
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.08);
+}

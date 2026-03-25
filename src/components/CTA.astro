@@ -1,0 +1,78 @@
+---
+const CALENDLY_URL = 'https://calendly.com/hypnosapps/30min'
+---
+
+<section id="contacto" class="py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <div
+      class="relative rounded-2xl overflow-hidden p-10 md:p-16 text-center"
+      style="background: linear-gradient(135deg, #111827 0%, #0d1625 100%); border: 1px solid #1E2D45;"
+    >
+      <!-- Glow effect -->
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%);"
+      ></div>
+
+      <div class="relative z-10">
+        <!-- Icon -->
+        <div
+          class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl"
+          style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);"
+        >
+          📞
+        </div>
+
+        <p class="text-[#0AABB4] text-sm font-semibold tracking-widest uppercase mb-4">¿Listo para empezar?</p>
+
+        <h2
+          class="text-3xl md:text-4xl font-bold mb-5"
+          style="font-family: 'Cinzel', serif;"
+        >
+          Agenda tu llamada
+          <span
+            style="background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+          >
+            gratuita
+          </span>
+        </h2>
+
+        <p class="text-[#9CA3AF] mb-8 max-w-lg mx-auto leading-relaxed">
+          30 minutos con nuestra ejecutiva para entender tu negocio, diagnosticar el problema
+          y explorar si somos la solución correcta. Sin compromiso.
+        </p>
+
+        <!-- What to expect -->
+        <ul class="text-sm text-[#6B7280] mb-10 space-y-2 text-left max-w-sm mx-auto">
+          <li class="flex items-center gap-2">
+            <span class="text-[#C9A84C]">✓</span> Diagnóstico de tu situación actual
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-[#C9A84C]">✓</span> Qué tipo de sistema te conviene construir
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-[#C9A84C]">✓</span> Estimación de alcance y tiempos reales
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-[#C9A84C]">✓</span> Sin ventas forzadas — solo valor
+          </li>
+        </ul>
+
+        <a
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold text-base inline-block"
+        >
+          Reservar mi lugar →
+        </a>
+
+        <p class="text-[#6B7280] text-xs mt-5">
+          Atendemos de lunes a viernes · Respuesta en menos de 24 horas
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>

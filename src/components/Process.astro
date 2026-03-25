@@ -1,0 +1,71 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Llamada de diagnóstico',
+    description:
+      'En 30 minutos entendemos tu negocio, el problema que quieres resolver y si somos el equipo correcto para hacerlo. Sin presión, sin venta agresiva.',
+    duration: '30 min',
+  },
+  {
+    number: '02',
+    title: 'Propuesta técnica',
+    description:
+      'Entregamos una propuesta detallada: alcance, tecnología, cronograma y precio fijo. Sabes exactamente qué vas a recibir antes de comprometerte.',
+    duration: '3-5 días',
+  },
+  {
+    number: '03',
+    title: 'Desarrollo iterativo',
+    description:
+      'Sprints cortos con entregas parciales. Ves el avance real desde la primera semana y puedes dar feedback antes de que sea tarde.',
+    duration: 'Semanas',
+  },
+  {
+    number: '04',
+    title: 'Lanzamiento y soporte',
+    description:
+      'Deploy en producción, capacitación a tu equipo y soporte post-lanzamiento incluido. No desaparecemos cuando el proyecto sale.',
+    duration: 'Continuo',
+  },
+]
+---
+
+<section id="proceso" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16">
+      <p class="text-[#0AABB4] text-sm font-semibold tracking-widest uppercase mb-3">Metodología</p>
+      <h2 class="text-3xl md:text-5xl font-bold" style="font-family: 'Cinzel', serif;">
+        Cómo
+        <span
+          style="background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+        >
+          trabajamos
+        </span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {steps.map((step) => (
+        <div class="relative">
+          <!-- Connector line (desktop) -->
+          <div class="hidden lg:block absolute top-8 left-full w-full h-px bg-gradient-to-r from-[#1E2D45] to-transparent z-0" style="width: calc(100% - 2rem);" />
+
+          <div class="card-glow p-6 relative z-10 h-full">
+            <div
+              class="text-2xl font-bold mb-4"
+              style="font-family: 'Cinzel', serif; background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+            >
+              {step.number}
+            </div>
+            <div class="text-xs text-[#0AABB4] font-medium mb-2">{step.duration}</div>
+            <h3 class="text-[#F9FAFB] font-semibold mb-3">{step.title}</h3>
+            <p class="text-[#6B7280] text-sm leading-relaxed">{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
