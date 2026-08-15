@@ -56,7 +56,7 @@ export const projectsMeta: Record<string, ProjectMeta> = {
     description:
       'Plataforma B2B para gestión de pedidos artesanales con cálculo de precios por volumen, seguimiento de estado y administración de clientes mayoristas.',
     tags: ['Next.js', 'Prisma', 'SQLite'],
-    status: 'En producción',
+    status: 'Deploy',
     color: '#C9A84C',
     url: 'https://donnaany.com',
     image: '/mockups/lasanas-1.png',

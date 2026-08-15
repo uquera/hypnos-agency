@@ -1,0 +1,660 @@
+---
+// Investor landing page — hypnosapps.com/landing
+// Visual identity matches Gamma pitch deck: dark charcoal + green accent + heavy bold type
+const WA_NUMBER = "56933688302"
+const WA_MSG    = encodeURIComponent("Hola, vi la presentación de Hypnos y me interesa conversar sobre la oportunidad de inversión.")
+const WA_LINK   = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYPNOS — Desarrolladora de Software para Empresas</title>
+  <meta name="description" content="Digitalizamos empresas. Escalamos su negocio. SaaS todo-en-uno para empresas en Chile y Latam." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/logo-hypnos.png" />
+
+  <!-- Fonts: Barlow Condensed (headlines) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg:        #242424;
+      --bg-card:   #2E2E2E;
+      --bg-card2:  #363636;
+      --green:     #3DD68C;
+      --green-dim: rgba(61,214,140,0.14);
+      --green-bdr: rgba(61,214,140,0.35);
+      --gold:      #C9A84C;
+      --white:     #FFFFFF;
+      --muted:     #A0A8B0;
+      --border:    #3E3E3E;
+      --font-head: 'Barlow Condensed', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── Utilities ─────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 80px 0; }
+    .section-sm { padding: 56px 0; }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem);   font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 700; }
+
+    .green    { color: var(--green); }
+    .gold     { color: var(--gold); }
+    .muted    { color: var(--muted); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-green {
+      background: var(--green-dim);
+      border: 1px solid var(--green-bdr);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 768px) { .split { grid-template-columns: 1fr; } }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 768px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 24px rgba(37,211,102,0.35);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(37,211,102,0.55); }
+
+    .btn-outline-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-outline-green:hover { background: var(--green-dim); }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ── Metric card ───────────────────────────────── */
+    .metric { text-align: center; padding: 28px 16px; }
+    .metric-num {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .metric-label { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+    .metric-sub   { color: var(--muted); font-size: 0.8rem; }
+
+    /* ── Table ──────────────────────────────────────── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead tr { background: var(--bg-card2); }
+    thead th { padding: 10px 14px; text-align: left; font-weight: 700; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    tbody tr { border-top: 1px solid var(--border); }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody td { padding: 10px 14px; }
+
+    /* ── Navbar ─────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(36,36,36,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-head);
+      font-size: 1.3rem; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo img { height: 32px; }
+
+    /* ── Quote block ────────────────────────────────── */
+    .quote {
+      border-left: 3px solid var(--green);
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .quote strong { color: var(--white); font-style: normal; }
+
+    /* ── Pricing cards ──────────────────────────────── */
+    .price-card { text-align: center; padding: 28px 20px; }
+    .price-card.featured {
+      background: var(--green-dim);
+      border-color: var(--green-bdr);
+    }
+    .price-amount {
+      font-family: var(--font-head);
+      font-size: 2.4rem; font-weight: 800;
+      color: var(--green); margin: 8px 0 4px;
+    }
+    .price-card.featured .price-amount { color: var(--white); }
+
+    /* ── Team card ──────────────────────────────────── */
+    .team-card { padding: 24px; }
+    .team-name  { font-weight: 700; font-size: 1rem; margin-bottom: 2px; }
+    .team-role  { color: var(--green); font-size: 0.82rem; font-weight: 600; margin-bottom: 10px; }
+    .team-desc  { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* ── Hero ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 80px;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(61,214,140,0.06) 0%, transparent 70%),
+        var(--bg);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="/landing">
+    <img src="/logo-hypnos.png" alt="Hypnos" />
+    HYPNOS
+  </a>
+  <a href={WA_LINK} target="_blank" class="btn-wa" style="padding:10px 20px;font-size:0.85rem;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.527 5.836L0 24l6.335-1.509A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.964-1.346l-.356-.212-3.763.896.953-3.665-.232-.376A9.818 9.818 0 1112 21.818z"/></svg>
+    Contactar por WhatsApp
+  </a>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="split">
+      <div>
+        <h1>HYPNOS</h1>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;color:var(--muted);margin:8px 0 20px;line-height:1.2;">
+          Desarrolladora de Software<br/>para Empresas
+        </h2>
+        <p class="green" style="font-size:1.1rem;font-weight:600;font-style:italic;margin-bottom:32px;">
+          «Digitalizamos clínicas. Escalamos su negocio.»
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href={WA_LINK} target="_blank" class="btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.527 5.836L0 24l6.335-1.509A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.964-1.346l-.356-.212-3.763.896.953-3.665-.232-.376A9.818 9.818 0 1112 21.818z"/></svg>
+            Hablar con el fundador
+          </a>
+          <a href="#propuesta" class="btn-outline-green">Ver la propuesta →</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;">
+        <img src="/logo-hypnos.png" alt="Hypnos Logo" style="width:min(280px,80%);opacity:0.92;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ EL PROBLEMA ════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <span class="badge">El Problema</span>
+    <h2 style="max-width:700px;margin-bottom:40px;">
+      Miles de clínicas en Chile siguen<br/>operando como en 1995
+    </h2>
+
+    <div class="grid-3" style="margin-bottom:32px;">
+      <div class="card">
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--green);margin-bottom:8px;">+7.000</div>
+        <div style="font-weight:700;margin-bottom:6px;">Centros de salud privados</div>
+        <div class="muted" style="font-size:0.88rem;">Gestionan agendas por WhatsApp y papel, sin trazabilidad ni control real de su operación.</div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--green);margin-bottom:8px;">946.294</div>
+        <div style="font-weight:700;margin-bottom:6px;">Profesionales de salud registrados</div>
+        <div class="muted" style="font-size:0.88rem;">Psicólogos (~99.700), kinesiólogos (~47.700) y médicos (~73.500) sin herramienta digital propia.</div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--green);margin-bottom:8px;">68%</div>
+        <div style="font-weight:700;margin-bottom:6px;">Sin sistema digital</div>
+        <div class="muted" style="font-size:0.88rem;">Los profesionales de salud independientes carecen de herramientas tecnológicas para gestionar su práctica.</div>
+      </div>
+    </div>
+
+    <div class="card-green" style="display:flex;align-items:center;gap:12px;">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#3DD68C" stroke-width="1.5"/><path d="M10 6v4l2.5 2.5" stroke="#3DD68C" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <p>Una clínica sin sistema digital pierde hasta <strong>$200.000 CLP/mes</strong> en citas no gestionadas. El problema no es de voluntad — es de acceso a la herramienta correcta.</p>
+    </div>
+
+    <p class="muted" style="margin-top:20px;font-size:0.9rem;">
+      Fuentes: Superintendencia de Salud RNPI (2024) · Clínicas de Chile A.G. Dimensionamiento (2024)
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ LA SOLUCIÓN ════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <span class="badge">La Solución</span>
+    <h2 style="margin-bottom:12px;">Hypnos: el sistema operativo de tu clínica</h2>
+    <p class="muted" style="margin-bottom:40px;max-width:600px;">Plataforma SaaS todo-en-uno diseñada específicamente para centros de salud privados en Chile y Latam.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:32px;">
+      {[
+        { icon: "📅", title: "Agenda inteligente", desc: "Citas online, disponibilidad en tiempo real, recordatorios automáticos por WhatsApp." },
+        { icon: "🤖", title: "Bot WhatsApp con IA", desc: "Responde preguntas, agenda y confirma citas 24/7 sin secretaria, usando IA real." },
+        { icon: "📋", title: "Expediente clínico", desc: "Historial completo, notas de sesión, anamnesis digital y consentimientos." },
+        { icon: "💳", title: "Pagos y facturación", desc: "Control de ingresos, cobros y reportes financieros automáticos." },
+        { icon: "👤", title: "Portal del paciente", desc: "El paciente gestiona sus citas, sube documentos y deja reseñas de forma autónoma." },
+        { icon: "👥", title: "Multi-profesional", desc: "Gestión de equipos completos, boxes y especialidades en un solo lugar." },
+      ].map(m => (
+        <div class="card" style="display:flex;gap:14px;">
+          <span style="font-size:1.6rem;flex-shrink:0;">{m.icon}</span>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px;">{m.title}</div>
+            <div class="muted" style="font-size:0.87rem;">{m.desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div style="text-align:center;">
+      <p style="font-family:var(--font-head);font-size:1.5rem;font-weight:700;">
+        Un solo sistema. Sin papeles. Sin WhatsApp manual.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ TRACCIÓN ═══════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <span class="badge">Tracción</span>
+    <h2 style="margin-bottom:8px;">Ya funciona en producción</h2>
+    <p class="muted" style="margin-bottom:40px;">Centro Clínico Bambú — Iquique, Chile</p>
+
+    <div class="split" style="margin-bottom:40px;">
+      <div>
+        <div class="quote" style="margin-bottom:24px;">
+          «Hypnos transformó la operación de nuestra clínica. Pasamos de coordinarnos por WhatsApp a tener todo digitalizado.»
+          <br/><strong>— Verónica Matus · Directora Clínica Bambú · 15 años de trayectoria</strong>
+        </div>
+        <p style="font-size:0.95rem;line-height:1.8;color:var(--muted);">
+          Bambú lleva <strong style="color:var(--white);">15 años</strong> construyendo su base de pacientes. Al adoptar Hypnos, migró toda esa historia clínica al sistema desde el primer día — sin reservas, sin período de prueba. Una clínica que te confía 15 años de expedientes no está probando el producto: <strong style="color:var(--green);">está apostando su operación en él.</strong>
+        </p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        {[
+          { num: "2.000+", label: "Pacientes históricos", sub: "En el sistema desde el día uno" },
+          { num: "$200",   label: "USD MRR",              sub: "Ingreso mensual recurrente activo" },
+          { num: "15",     label: "Años de historia",     sub: "Historia clínica migrada" },
+          { num: "24/7",   label: "Bot activo",           sub: "WhatsApp automatizado" },
+        ].map(m => (
+          <div class="card metric">
+            <div class="metric-num">{m.num}</div>
+            <div class="metric-label">{m.label}</div>
+            <div class="metric-sub">{m.sub}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="card-green" style="text-align:center;">
+      <p style="font-weight:600;">No es un demo. Es un producto en operación con datos clínicos reales.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ MERCADO ════════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <span class="badge">Mercado</span>
+    <h2 style="margin-bottom:40px;">Un mercado de $537M USD en Chile,<br/>creciendo al 8,3% anual</h2>
+
+    <div class="grid-2" style="margin-bottom:32px;">
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Chile — Mercado inmediato</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          {[
+            ["Mercado salud digital 2024", "$536,6M USD"],
+            ["Crecimiento anual (CAGR)", "8,33% → $800M en 2029"],
+            ["Centros salud privados", "+7.000 establecimientos"],
+            ["Profesionales registrados", "946.294 en RNPI (2024)"],
+            ["Psicólogos", "~99.700 · Kinesiólogos ~47.700"],
+          ].map(([k,v]) => (
+            <li style="display:flex;justify-content:space-between;gap:12px;font-size:0.9rem;padding-bottom:8px;border-bottom:1px solid var(--border);">
+              <span class="muted">{k}</span>
+              <span style="font-weight:600;text-align:right;">{v}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Latam — Potencial de escala</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          {[
+            ["Salud digital Latam 2025", "$5.755M USD"],
+            ["Proyección 2035 (CAGR 9,5%)", "$13.025M USD"],
+            ["Software clínico EMR 2024", "$2.319M USD"],
+            ["Clínicas privadas Latam", "+200.000"],
+            ["Mercados prioritarios", "Colombia, Perú, México"],
+          ].map(([k,v]) => (
+            <li style="display:flex;justify-content:space-between;gap:12px;font-size:0.9rem;padding-bottom:8px;border-bottom:1px solid var(--border);">
+              <span class="muted">{k}</span>
+              <span style="font-weight:600;text-align:right;">{v}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h3 style="margin-bottom:16px;">SAM de Hypnos en Chile (mercado alcanzable)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr>
+            <th>Segmento</th><th>Universo</th><th>Target</th><th>MRR potencial</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Psicólogos independientes</td><td>~99.700</td><td>~15.000 (15%)</td><td class="green" style="font-weight:700;">$1,46M/mes</td></tr>
+            <tr><td>Kinesiólogos independientes</td><td>~47.700</td><td>~7.150 (15%)</td><td class="green" style="font-weight:700;">$694k/mes</td></tr>
+            <tr><td>Centros clínicos privados</td><td>~7.000</td><td>~2.100 (30%)</td><td class="green" style="font-weight:700;">$811k/mes</td></tr>
+            <tr style="background:var(--bg-card2);font-weight:700;"><td>SAM Chile total</td><td>—</td><td>~24.000 clientes</td><td class="green">~$2,96M/mes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-green" style="text-align:center;">
+      <p style="font-weight:600;">Con capturar el <strong>1% del SAM</strong> → 240 clientes → <strong>$278.000 ARR</strong> — 9x el ingreso actual.</p>
+    </div>
+
+    <p class="muted" style="margin-top:16px;font-size:0.8rem;">
+      Fuentes: Statista Market Forecast (2024) · Informes de Expertos EMR Latam (2024) · Superintendencia de Salud RNPI (2024) · Clínicas de Chile A.G. (2024)
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ MODELO DE NEGOCIO ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <span class="badge">Modelo de Negocio</span>
+    <h2 style="margin-bottom:8px;">Suscripción mensual recurrente</h2>
+    <p class="muted" style="margin-bottom:40px;">Margen superior al 80%. Ingresos predecibles y escalables.</p>
+
+    <div class="grid-3" style="margin-bottom:40px;">
+      {[
+        { plan: "Básico",       price: "$25",  period: "USD/mes", who: "Profesional independiente",          featured: false },
+        { plan: "Profesional",  price: "$97",  period: "USD/mes", who: "Clínica pequeña (hasta 5 prof.)",   featured: true  },
+        { plan: "Clínica",      price: "$397", period: "USD/mes", who: "Centro multi-profesional completo",  featured: false },
+      ].map(p => (
+        <div class={`card price-card${p.featured ? " featured" : ""}`}>
+          {p.featured && <div style="font-size:0.75rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Más popular</div>}
+          <div style="font-weight:700;font-size:1rem;">{p.plan}</div>
+          <div class="price-amount">{p.price}</div>
+          <div class="muted" style="font-size:0.8rem;margin-bottom:8px;">{p.period}</div>
+          <div style="font-size:0.88rem;">{p.who}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="grid-3">
+      {[
+        { num: "$150",    label: "CAC",      sub: "Costo de adquisición por cliente" },
+        { num: "$2.328",  label: "LTV",      sub: "Valor de vida del cliente (24 meses)" },
+        { num: "15x",     label: "LTV/CAC",  sub: "Ratio de eficiencia comercial" },
+      ].map(m => (
+        <div class="card metric">
+          <div class="metric-num">{m.num}</div>
+          <div class="metric-label">{m.label}</div>
+          <div class="metric-sub">{m.sub}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ PROYECCIÓN ═════════════════════════════════════════════════════════════ -->
+<section class="section-sm">
+  <div class="container">
+    <span class="badge">Proyección</span>
+    <h2 style="margin-bottom:40px;">De 1 cliente a 60 en 12 meses</h2>
+
+    <div class="grid-2">
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Momento</th><th>Clientes</th><th>MRR</th></tr></thead>
+          <tbody>
+            {[
+              ["Hoy",    "1",  "$200 USD"],
+              ["Mes 3",  "8",  "$880 USD"],
+              ["Mes 6",  "25", "$2.625 USD"],
+              ["Mes 9",  "42", "$4.370 USD"],
+              ["Mes 12", "60", "$6.110 USD"],
+            ].map(([m,c,mrr]) => (
+              <tr><td>{m}</td><td>{c}</td><td class="green" style="font-weight:700;">{mrr}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card-green">
+          <div style="font-size:0.8rem;color:var(--green);font-weight:600;margin-bottom:4px;">HITO CLAVE</div>
+          <p>En el mes 5, el negocio genera <strong>~$2.000 USD/mes</strong> y se autofinancia con sus propios clientes.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:0.8rem;color:var(--muted);font-weight:600;margin-bottom:4px;">PROYECCIÓN 36 MESES</div>
+          <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--green);">200+ clientes</div>
+          <div class="muted">Valoración estimada: <strong style="color:var(--white);">$1.500.000 USD</strong></div>
+        </div>
+        <div class="card">
+          <div style="font-size:0.8rem;color:var(--muted);font-weight:600;margin-bottom:4px;">EXPANSIÓN LATAM (año 4+)</div>
+          <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--green);">1.000+ clientes</div>
+          <div class="muted">Valoración proyectada: <strong style="color:var(--white);">$6.000.000 USD</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ EL EQUIPO ══════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <span class="badge">El Equipo</span>
+    <h2 style="margin-bottom:8px;">Cuatro perfiles complementarios</h2>
+    <p class="muted" style="margin-bottom:40px;">Todos del norte de Chile. Producto en producción, cliente pagando.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
+      {[
+        {
+          name: "Ulises Querales",
+          role: "CEO & Lead Developer",
+          desc: "Arquitecto y desarrollador de Hypnos desde cero. Sistema en producción con cliente real pagando. Empresario consolidado de la Región de Tarapacá.",
+        },
+        {
+          name: "Williams Villagrán",
+          role: "CTO & Arquitecto Tecnológico",
+          desc: "Ingeniero Informático, U. de Tarapacá (Distinción). +20 años en gestión tecnológica. Docente INACAP. Harvard Business Publishing. Fundador OGD Chile SpA.",
+        },
+        {
+          name: "Verónica Matus",
+          role: "Directora Clínica & Asesora de Dominio",
+          desc: "Directora Clínica Bambú (2009–presente). 15 años dirigiendo centros clínicos. Primer cliente convertido en socia estratégica. Diplomada en Dirección Clínica, España 2024.",
+        },
+        {
+          name: "Egleé Irazabal",
+          role: "CMO & Comunicación Estratégica",
+          desc: "Licenciada en Comunicación Social. Especialista en marketing digital, branding y community management. Construyendo la identidad de marca de Hypnos en Latam.",
+        },
+      ].map(t => (
+        <div class="card team-card">
+          <div class="team-name">{t.name}</div>
+          <div class="team-role">{t.role}</div>
+          <div class="team-desc">{t.desc}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ LA PROPUESTA ═══════════════════════════════════════════════════════════ -->
+<section id="propuesta" class="section" style="background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(61,214,140,0.05) 0%, transparent 70%);">
+  <div class="container" style="text-align:center;">
+    <span class="badge">La Propuesta</span>
+    <h2 style="margin-bottom:8px;">Buscamos $30.000 USD</h2>
+    <p class="muted" style="margin-bottom:48px;max-width:600px;margin-left:auto;margin-right:auto;">
+      A cambio del 10% de participación en Desarrolladora de Software Hypnos.
+    </p>
+
+    <div class="grid-3" style="max-width:700px;margin:0 auto 40px;">
+      {[
+        { num: "$30.000 USD", label: "Inversión solicitada" },
+        { num: "10%",         label: "Participación ofrecida" },
+        { num: "$270.000 USD", label: "Valoración pre-money" },
+      ].map(m => (
+        <div class="card metric" style="padding:32px 16px;">
+          <div class="metric-num" style="font-size:2rem;">{m.num}</div>
+          <div class="metric-label">{m.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="grid-2" style="max-width:800px;margin:0 auto 40px;text-align:left;">
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Hitos con la inversión</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          {[
+            "20 clientes en 6 meses (primera etapa)",
+            "200 clientes en 36 meses (segunda etapa)",
+            "MRR superior a $19.400 USD/mes",
+            "Producto multi-tenant escalable",
+            "Expansión a todas las regiones de Chile",
+          ].map(h => (
+            <li style="display:flex;gap:10px;font-size:0.9rem;">
+              <span class="green" style="flex-shrink:0;margin-top:2px;">✓</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:16px;">ROI esperado para el inversor</h3>
+        <table>
+          <thead><tr><th>Plazo</th><th>Clientes</th><th>Retorno</th></tr></thead>
+          <tbody>
+            <tr><td>12 meses</td><td>49</td><td class="green" style="font-weight:700;">1.6x</td></tr>
+            <tr><td>24 meses</td><td>120</td><td class="green" style="font-weight:700;">4.4x</td></tr>
+            <tr><td>36 meses</td><td>250</td><td class="green" style="font-weight:700;">5.8x</td></tr>
+            <tr><td>Latam (año 4+)</td><td>1.000+</td><td class="green" style="font-weight:700;">17x</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-green" style="max-width:800px;margin:0 auto 40px;padding:28px;text-align:center;">
+      <p style="font-family:var(--font-head);font-size:1.3rem;font-weight:700;font-style:italic;">
+        «No estamos vendiendo una idea. Estamos vendiendo tracción real,<br/>un producto en operación y un mercado sin resolver.»
+      </p>
+    </div>
+
+    <a href={WA_LINK} target="_blank" class="btn-wa" style="font-size:1.1rem;padding:18px 36px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.527 5.836L0 24l6.335-1.509A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.964-1.346l-.356-.212-3.763.896.953-3.665-.232-.376A9.818 9.818 0 1112 21.818z"/></svg>
+      Conversemos sobre esta oportunidad
+    </a>
+
+    <p class="muted" style="margin-top:20px;font-size:0.85rem;">hypnosapps.com · Iquique, Chile · 2026</p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer style="background:var(--bg-card);border-top:1px solid var(--border);padding:24px;text-align:center;">
+  <p class="muted" style="font-size:0.82rem;">
+    © 2026 Desarrolladora de Software Hypnos · Iquique, Chile ·
+    <a href="https://hypnosapps.com" style="color:var(--green);text-decoration:none;">hypnosapps.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
